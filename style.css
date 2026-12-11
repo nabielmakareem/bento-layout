@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0b0d12;
+  color: #e8eaf0;
+}
+
+.bento-section {
+  width: min(1080px, 100%);
+}
+
+.section-header {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  justify-self: start;
+  padding: 6px 12px;
+  border: 1px solid #2d3543;
+  border-radius: 999px;
+  color: #5eead4;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  max-width: 60ch;
+  color: #9aa4b2;
+  line-height: 1.6;
+}
+
+code {
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.9em;
+  color: #7dd3fc;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 150px;
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #151922;
+  border: 1px solid #262d3a;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #3d4a5c;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.card p {
+  color: #9aa4b2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.card code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #252b36;
+}
+
+.card--hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: flex-end;
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #a3e635 100%);
+  border: none;
+}
+
+.card--hero h2 {
+  font-size: 2.2rem;
+}
+
+.card--hero p {
+  color: #ecfdf5;
+  font-size: 1rem;
+}
+
+.card__icon {
+  font-size: 2.4rem;
+}
+
+.card--profile {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.card--stat {
+  align-items: center;
+  text-align: center;
+  background: #11151d;
+}
+
+.card--stat strong {
+  color: #5eead4;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.card--stat span {
+  color: #9aa4b2;
+  font-size: 0.85rem;
+}
+
+.card--code {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
+.card--code pre {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #262d3a;
+  border-radius: 12px;
+  background: #080b10;
+  overflow-x: auto;
+}
+
+.card--code code {
+  padding: 0;
+  background: none;
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.card--note {
+  grid-column: span 2;
+}
+
+.card--cta {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  border: none;
+}
+
+.card--cta p {
+  color: #dbeafe;
+}
+
+.card--cta a {
+  align-self: flex-start;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.card--cta a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+  }
+
+  .card--hero,
+  .card--profile,
+  .card--code,
+  .card--note,
+  .card--cta {
+    grid-column: span 2;
+  }
+
+  .card--hero h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .card--hero,
+  .card--code {
+    grid-row: span 1;
+  }
+
+  .card--hero,
+  .card--profile,
+  .card--code,
+  .card--note,
+  .card--cta {
+    grid-column: span 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
